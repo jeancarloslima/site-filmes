@@ -2,12 +2,9 @@ import { motion } from "framer-motion";
 import MoviePoster from "../ui/MoviePoster";
 import Button from "../ui/Button";
 import { StarIcon } from "lucide-react";
+import type { MovieCardProps } from "../../types/types";
 
-interface MovieCardProps {
-  movieSelected: boolean;
-}
-
-export default function MovieCard({ movieSelected }: MovieCardProps) {
+export default function MovieCard({ movieSelected, title }: MovieCardProps) {
   return (
     <motion.article
       initial={{ scale: 0, opacity: 0 }}
@@ -17,7 +14,7 @@ export default function MovieCard({ movieSelected }: MovieCardProps) {
       <MoviePoster size="lg" />
 
       <div className="flex flex-col flex-1 gap-3 p-4">
-        <h2 className="text-lg font-semibold text-foreground truncate">Título do Filme</h2>
+        <h2 className="text-lg font-semibold text-foreground truncate">{title}</h2>
         <span className="flex items-center justify-between text-sm text-muted">
             <span>2026</span>
             <span className="flex items-center gap-1">

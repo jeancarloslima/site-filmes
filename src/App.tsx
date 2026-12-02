@@ -24,9 +24,6 @@ function App() {
       })
       .finally(() => setLoading(false));
   }, []);
-  
-  if (loading) return <p>Carregando filmes...</p>;
-  if (error) return <p style={{ color: "red" }}>{error}</p>;
 
   return (
     <div>
@@ -36,9 +33,9 @@ function App() {
         <Sidebar />
 
         <main className="flex flex-1 flex-col justify-between md:justify-start flex-wrap gap-4 pt-2 overflow-y-auto">
-          <p>Filmes encontrados: 8</p>
+          {!loading && <p>Filmes encontrados: {movies.length}</p>}
 
-          <MovieGrid />
+          <MovieGrid movies={movies} isLoading={loading} isError={error} />
         </main>
 
         <Dialog numberOfFilms={3} />

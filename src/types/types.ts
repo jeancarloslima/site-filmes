@@ -9,3 +9,14 @@ export interface TMDBResponse<T> {
   page: number;
   results: T[];
 }
+
+export interface MovieCardProps {
+  movieSelected: boolean;
+  title: string;
+}
+
+export interface MovieGrid {
+    movies: Movie[];
+    isLoading: boolean;
+    isError: string | null;
+}
