@@ -18,5 +18,6 @@ export const getPopularMovies = async (): Promise<Movie[]> => {
       page: 1,
     },
   });
+  
   return data.results;
 };

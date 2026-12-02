@@ -24,8 +24,6 @@ function App() {
       })
       .finally(() => setLoading(false));
   }, []);
-
-  console.log(movies);
   
   if (loading) return <p>Carregando filmes...</p>;
   if (error) return <p style={{ color: "red" }}>{error}</p>;
@@ -37,7 +35,7 @@ function App() {
       <div className="flex flex-col md:flex-row md:items-start gap-6 py-8 px-4 lg:px-10">
         <Sidebar />
 
-        <main className="flex flex-1 flex-col justify-between md:justify-start flex-wrap gap-4 pt-8 overflow-y-auto">
+        <main className="flex flex-1 flex-col justify-between md:justify-start flex-wrap gap-4 pt-2 overflow-y-auto">
           <p>Filmes encontrados: 8</p>
 
           <MovieGrid />
