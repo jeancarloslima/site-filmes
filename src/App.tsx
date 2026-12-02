@@ -4,7 +4,8 @@ import Footer from "./components/layout/Footer";
 import Header from "./components/layout/Header";
 import MovieGrid from "./components/layout/MovieGrid";
 import Sidebar from "./components/layout/Sidebar";
-import { getPopularMovies, type Movie } from "./services/api";
+import { getPopularMovies } from "./services/api";
+import type { Movie } from "./types/types";
 
 function App() {
   const [movies, setMovies] = useState<Movie[]>([]);

@@ -1,29 +1,20 @@
-import axios from 'axios';
+import axios from "axios";
+import type { Movie, TMDBResponse } from "../types/types";
 
 export const tmdb = axios.create({
-  baseURL: 'https://api.themoviedb.org/3',
+  baseURL: "https://api.themoviedb.org/3",
   headers: {
-    accept: 'application/json',
+    accept: "application/json",
     Authorization: `Bearer ${import.meta.env.VITE_TMDB_BEARER_TOKEN}`,
+  },
+  params: {
+    language: "pt-BR",
   },
 });
 
-export interface Movie {
-  id: number;
-  title: string;
-  poster_path: string | null;
-  release_date: string;
-}
-
-interface TMDBResponse<T> {
-  page: number;
-  results: T[];
-}
-
 export const getPopularMovies = async (): Promise<Movie[]> => {
-  const { data } = await tmdb.get<TMDBResponse<Movie>>('/movie/popular', {
+  const { data } = await tmdb.get<TMDBResponse<Movie>>("/movie/popular", {
     params: {
-      language: 'pt-BR',
       page: 1,
     },
   });
